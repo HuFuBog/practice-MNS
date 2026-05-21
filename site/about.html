@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О проекте — Moscow Never Sleeps</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">MOSCOW<span>NEVER</span>SLEEPS</a>
+  <ul>
+    <li><a href="index.html" >Главная</a></li>
+    <li><a href="about.html" class="active">О проекте</a></li>
+    <li><a href="members.html" >Участники</a></li>
+    <li><a href="journal.html" >Журнал</a></li>
+    <li><a href="resources.html" >Ресурсы</a></li>
+  </ul>
+</nav>
+<main>
+  <section style="padding-top:140px;">
+    <div class="section-tag">Проект</div>
+    <h2>Видеоподкаст<br>«Moscow Never Sleeps»</h2>
+    <p class="section-lead">
+      Медиапроект Московского политехнического университета, в рамках которого студенты
+      создают видеоконтент о студенческой жизни, событиях и активностях города.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🎥</span>
+        <h3>Форматы контента</h3>
+        <p>Вертикальное видео для Reels и YouTube Shorts; горизонтальный формат для YouTube и официальных каналов университета.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏫</span>
+        <h3>Тематика</h3>
+        <p>Университетские события, конкурсы, выставки, медиашколы, городские активности студентов Московского Политеха.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📱</span>
+        <h3>Платформы</h3>
+        <p>Контент адаптируется под требования современных digital-платформ: VK, YouTube, Telegram и другие.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="section-tag">Подпроект</div>
+    <h2>Python: Reddit Bot</h2>
+    <p class="section-lead">
+      В вариативной части практики реализован Telegram-бот для работы с Reddit API.
+      Источник: <a href="https://youtu.be/krTUf7BpTc0" target="_blank" style="color:var(--accent3);">youtu.be/krTUf7BpTc0</a>
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🐍</span>
+        <h3>Python + PRAW</h3>
+        <p>Подключение к Reddit API через официальную библиотеку PRAW. Получение постов по режимам: hot, top, new.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✈️</span>
+        <h3>Telegram Bot</h3>
+        <p>pyTelegramBotAPI — кнопочный интерфейс, пошаговый ввод сабреддита, форматированный вывод постов с рейтингом и ссылками.</p>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:36px;">
+<span class="cm"># Пример работы бота</span>
+<span class="kw">import</span> praw, telebot
+
+reddit = praw.<span class="fn">Reddit</span>(client_id=<span class="st">"..."</span>, client_secret=<span class="st">"..."</span>, user_agent=<span class="st">"bot"</span>)
+bot = telebot.<span class="fn">TeleBot</span>(<span class="st">"BOT_TOKEN"</span>)
+
+<span class="kw">def</span> <span class="fn">fetch_posts</span>(subreddit, mode=<span class="st">"hot"</span>):
+    sub = reddit.<span class="fn">subreddit</span>(subreddit)
+    <span class="kw">return</span> <span class="fn">list</span>(sub.<span class="fn">hot</span>(limit=<span class="st">5</span>))  <span class="cm"># или .top() / .new()</span>
+    </div>
+
+    <div class="highlight-box" style="margin-top:32px;">
+      <h4>Используемые технологии</h4>
+      <p>Python 3.10+ &nbsp;·&nbsp; PRAW 7.7 (Reddit API) &nbsp;·&nbsp; pyTelegramBotAPI 4.21 &nbsp;·&nbsp; Telegram Bot API</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>© 2026 Группа <strong>251-335</strong> · Московский Политех</div>
+  <div>Куратор: <span class="footer-accent">Кореневская Евгения Александровна</span></div>
+</footer>
+</body>
+</html>
